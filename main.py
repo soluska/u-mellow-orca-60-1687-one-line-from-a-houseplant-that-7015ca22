@@ -34,8 +34,17 @@ def check(line: str) -> None:
     line.encode("utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
     check(LINE)
+    if args == ["--check"]:
+        # Gate-only mode: prove the line fits without writing output,
+        # so a reviewer can validate the entry in a read-only sandbox.
+        print(f"ok: {len(LINE)}/{MAX_CHARS} characters, single line")
+        print(LINE)
+        return 0
+    if args:
+        raise ValueError(f"unknown arguments: {' '.join(args)}")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"

@@ -28,6 +28,12 @@ MAKEFUN_OUTPUT_DIR=/tmp/houseplant-out python3 main.py
 cat /tmp/houseplant-out/entry.txt
 ```
 
+To validate the line against the gate without writing anything:
+
+```sh
+python3 main.py --check
+```
+
 No dependencies beyond the Python 3 standard library.
 
 ## License
